@@ -257,6 +257,10 @@ The JSON file produced by the recording scripts follows the format below, parsed
 Notes:
 - The replay node converts `ts_ns` to relative seconds as the time base for linear interpolation.
 
+
+## Project Structure
+
+```text
 hex_ros_demo_arm_replay/
 ├── config/
 │   ├── ros1/
@@ -296,3 +300,4 @@ hex_ros_demo_arm_replay/
 ├── README.md
 ├── setup.cfg
 └── setup.py
+```
