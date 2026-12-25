@@ -25,15 +25,13 @@ class TrajectoryControllerBase(ABC):
 
 
 class TrajectoryPlanner(TrajectoryControllerBase):
-    """Trajectory planner that supports smooth acceleration and deceleration planning"""
+    """Multi-waypoint trajectory planner with piecewise-linear interpolation."""
     
     def __init__(self, waypoints, timestamps ):
         """
         Initialize trajectory planner
         waypoints: List of waypoints
         timestamps: List of timestamps in seconds (relative, ts[0]=0.0)
-        interpolate: Interpolation mode — 's_curve', 'linear', or 'hold'
-        loop: If True, repeat trajectory cyclically
         """
         self.__waypoints = waypoints
         self.__timestamps = timestamps
@@ -65,7 +63,7 @@ class TrajectoryPlanner(TrajectoryControllerBase):
     def _compute_position(self, segment_index, segment_elapsed, seg_duration):
         """Compute target position at the given segment.
 
-        Dispatches to the mode-specific function based on self.__interpolate.
+        Linearly interpolates between the segment's two waypoints.
         """
         start_pos = np.array(self.__waypoints[segment_index])
         end_pos = np.array(self.__waypoints[segment_index + 1])
@@ -190,7 +188,7 @@ class Move2TargetPlanner(TrajectoryControllerBase):
         # Calculate normalized time [0, 1]
         t = elapsed_time / self.__duration
         
-        # Use S-curve interpolation for smooth motion
+        # Use quintic polynomial (minimum-jerk) interpolation
         s = self._smooth_step(t)
         
         # Interpolate between start and home position
@@ -199,6 +197,6 @@ class Move2TargetPlanner(TrajectoryControllerBase):
         return target_position, False  # Not yet reached home
     
     def _smooth_step(self, t):
-        """S-curve interpolation function"""
+        """Quintic minimum-jerk interpolation: 6t^5 - 15t^4 + 10t^3."""
         t = max(0.0, min(1.0, t))
         return 6 * t**5 - 15 * t**4 + 10 * t**3
