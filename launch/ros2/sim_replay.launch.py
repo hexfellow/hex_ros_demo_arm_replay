@@ -26,6 +26,10 @@ def generate_launch_description():
         default_value='true',
         choices=['true', 'false'],
         description='Flag to turn on mujoco viewer')
+    model_urdf_arg = DeclareLaunchArgument(
+        name='model_urdf',
+        default_value='',
+        description='Dynamics URDF path; empty selects hex_ros_urdf_<robot_type>')
     rviz_arg = DeclareLaunchArgument(name='rviz',
                                      default_value='true',
                                      choices=['true', 'false'],
@@ -54,10 +58,12 @@ def generate_launch_description():
             PathJoinSubstitution([traj_pkg_path, "arm_replay.launch.py"])),
         launch_arguments={
             'use_sim_time': 'true',
+            'model_urdf': LaunchConfiguration('model_urdf'),
         }.items(),
     )
 
     return LaunchDescription([
+        model_urdf_arg,
         viewer_arg,
         rviz_arg,
         sim_launch,

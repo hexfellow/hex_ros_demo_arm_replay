@@ -6,34 +6,29 @@
 <!--#######################################-->
 
 <launch>
-    <arg name="robot_host" default="172.18.20.80"/>
+    <arg name="robot_host" default="192.168.1.100"/>
     <arg name="robot_port" default="8439"/>
     <arg name="robot_grip_type" default="empty"/>
-    <arg name="robot_type" default="firefly"/>
+    <arg name="robot_type" default="firefly_y6_h2_40"/>
+    <arg name="rviz" default="false"/>
     <arg name="enable_keyboard" default="true"/>
 
     <!-- keyboard teleop -->
     <include if="$(arg enable_keyboard)"
              file="$(find hex_ros_teleop_keyboard)/launch/ros1/teleop_keyboard.launch"/>
 
-    <!-- real arm driver (archer / firefly, selectable) -->
-    <group if="$(eval arg('robot_type') == 'archer')">
-        <include file="$(find hex_ros_robot_arm)/launch/ros1/archer.launch">
-            <arg name="robot_host" value="$(arg robot_host)"/>
-            <arg name="robot_port" value="$(arg robot_port)"/>
-            <arg name="robot_grip_type" value="$(arg robot_grip_type)"/>
-            <arg name="test" value="false"/>
-        </include>
-    </group>
-    <group unless="$(eval arg('robot_type') == 'archer')">
-        <include file="$(find hex_ros_robot_arm)/launch/ros1/firefly.launch">
-            <arg name="robot_host" value="$(arg robot_host)"/>
-            <arg name="robot_port" value="$(arg robot_port)"/>
-            <arg name="robot_grip_type" value="$(arg robot_grip_type)"/>
-            <arg name="test" value="false"/>
-        </include>
-    </group>
+    <!-- real arm driver: launch/ros1/<robot_type>.launch -->
+    <include file="$(eval find('hex_ros_robot_arm') + '/launch/ros1/' + arg('robot_type') + '.launch')">
+        <arg name="robot_host" value="$(arg robot_host)"/>
+        <arg name="robot_port" value="$(arg robot_port)"/>
+        <arg name="robot_grip_type" value="$(arg robot_grip_type)"/>
+        <arg name="test" value="false"/>
+        <arg name="rviz" value="$(arg rviz)"/>
+    </include>
 
     <!-- arm replay node -->
-    <include file="$(find hex_ros_demo_arm_replay)/launch/ros1/arm_replay.launch"/>
+    <include file="$(find hex_ros_demo_arm_replay)/launch/ros1/arm_replay.launch">
+        <arg name="robot_type" value="$(arg robot_type)"/>
+        <arg name="model_urdf" value="$(arg model_urdf)"/>
+    </include>
 </launch>

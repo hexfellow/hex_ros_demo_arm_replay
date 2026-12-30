@@ -6,11 +6,17 @@
 <!--#######################################-->
 
 <launch>
+    <!-- arm model: selects the URDF package used as the dynamics model -->
+    <arg name="robot_type" default="archer_y6"/>
+    <arg name="model_urdf"
+         default="$(eval (find('hex_ros_urdf_' + arg('robot_type'))
+                    + '/urdf/gr100_comp.urdf'))"/>
+
     <node name="arm_replay" pkg="hex_ros_demo_arm_replay" type="arm_replay.py" output="screen">
         <!-- load default parameters -->
         <rosparam file="$(find hex_ros_demo_arm_replay)/config/ros1/replay_param.yaml"/>
-        <!-- robot model used for dynamics -->
-        <param name="model_urdf" value="$(find hex_ros_urdf_archer_y6)/urdf/gr100_comp.urdf"/>
+        <!-- robot model used for dynamics: hex_ros_urdf_<robot_type> -->
+        <param name="model_urdf" value="$(arg model_urdf)"/>
         <!-- subscribe -->
         <remap from="manip_state" to="manip_state"/>
         <remap from="teleop_keyboard_state" to="teleop_keyboard_state"/>

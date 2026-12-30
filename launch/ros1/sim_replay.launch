@@ -21,5 +21,8 @@
     <include file="$(find hex_ros_teleop_keyboard)/launch/ros1/teleop_keyboard.launch"/>
 
     <!-- arm replay node -->
-    <include file="$(find hex_ros_demo_arm_replay)/launch/ros1/arm_replay.launch"/>
+    <arg name="model_urdf" default=""/>
+    <include file="$(find hex_ros_demo_arm_replay)/launch/ros1/arm_replay.launch">
+        <arg name="model_urdf" value="$(arg model_urdf)"/>
+    </include>
 </launch>

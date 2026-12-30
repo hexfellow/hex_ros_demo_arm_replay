@@ -20,7 +20,7 @@
 
 - 按键采点和连续采样两种真机录制模式；
 - Archer Y6 / Firefly Y6 真机回放；
-- MuJoCo 仿真回放；
+- MuJoCo 仿真回放（仿真目前只支持 Archer）；
 - 轨迹首点对齐、键盘启动和归位退出。
 
 本包支持 **ROS 2 Humble**，兼容 **ROS 1 Noetic**。
@@ -48,7 +48,7 @@
 
 ```shell
 ros2 launch hex_ros_demo_arm_replay real_replay.launch.py \
-    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly robot_grip_type:=empty enable_keyboard:=true
+    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly_y6_h2_40 robot_grip_type:=empty enable_keyboard:=true
 ```
 
 **仿真完整启动：**
@@ -65,7 +65,7 @@ ros2 launch hex_ros_demo_arm_replay sim_replay.launch.py viewer:=true rviz:=true
 
 ```shell
 roslaunch hex_ros_demo_arm_replay real_replay.launch \
-    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly robot_grip_type:=empty enable_keyboard:=true
+    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly_y6_h2_40 robot_grip_type:=empty enable_keyboard:=true
 ```
 
 **仿真完整启动：**
@@ -79,10 +79,10 @@ roslaunch hex_ros_demo_arm_replay sim_replay.launch viewer:=true rviz:=true
 | 参数 | 说明 |
 |------|------|
 | `robot_host` / `robot_port` | 控制器 IP 与端口 |
-| `robot_type` | `archer` 或 `firefly` |
+| `robot_type` | `archer_y6`、`firefly_y6` 或 `firefly_y6_h2_40`；同时决定动力学模型使用的 URDF 包 |
 | `robot_grip_type` | `gp100`、`gp80`、`gr100` 或 `empty` |
 | `enable_keyboard` | 是否启动键盘节点；仅 `real_replay` 使用 |
-| `viewer` / `rviz` | 是否启动 MuJoCo viewer / RViz |
+| `viewer` / `rviz` | 是否启动 MuJoCo viewer / RViz；`real_replay` 也支持 `rviz` |
 
 #### 键盘控制
 
@@ -118,10 +118,10 @@ mkdir -p <your_ws>/trajectories
 | `--mode` | `record` | `record`（键盘触发录制）或 `stream`（连续流式录制） |
 | `--ctrl-rate` | 1000 | 录制脚本主循环频率 [Hz] |
 | `--samp-rate` | 100 | 采样频率 [Hz] |
-| `--robot-type` | `archer_y6` | 机器人型号：`archer_y6`、`firefly_y6` 或 `firefly_y6_H2_40` |
+| `--robot-type` | `archer_y6` | 机器人型号：`archer_y6`、`firefly_y6` 或 `firefly_y6_h2_40` |
 | `--grip-type` | `empty` | 夹爪型号：`empty`、`gp80`、`gr100` 或 `gp100` |
 
-> 注意：launch 参数使用 `robot_type:=archer` / `firefly`，录制脚本则使用 `--robot-type archer_y6` / `firefly_y6`，两者取值不同。
+
 
 Archer 完整示例：
 
@@ -151,10 +151,9 @@ python3 <your_ws>/src/hex_ros_demo_arm_replay/script/arm_record.py \
 ### 1. 安装 Python 依赖
 
 ```shell
-pip3 install \
-    'hex-util-msg>=0.1.0' \
-    'hex-util-runtime>=0.1.0' \
-    'hex-driver-robot>=0.1.0'
+pip3 install 'hex-util-msg>=0.1.0a4'
+pip3 install 'hex-util-runtime>=0.0.1a15'
+pip3 install 'hex-driver-robot>=0.1.1a4'
 ```
 
 ### 2. 创建并进入工作空间
@@ -172,6 +171,7 @@ git clone https://github.com/hexfellow/hex_ros_demo_arm_replay.git
 git clone https://github.com/hexfellow/hex_ros_robot_arm.git
 git clone https://github.com/hexfellow/hex_ros_sim_archer_y6.git
 git clone https://github.com/hexfellow/hex_ros_urdf_archer_y6.git
+git clone https://github.com/hexfellow/hex_ros_urdf_firefly_y6_h2_40.git
 git clone https://github.com/hexfellow/hex_ros_teleop_keyboard.git
 ```
 
