@@ -17,7 +17,9 @@
     jnt_eff: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
     # task_config
+    # home joint position [rad], see arm_replay.py
     end_position: [0.0, -1.5, 3.0, 0.0, 0.0, 0.0]
+    # interpolation duration [s], see arm_replay.py
     expected_time: 2.0
 
     ### waypoints

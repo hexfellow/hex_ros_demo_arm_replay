@@ -1,4 +1,4 @@
-# hex_ros_demo_arm_replay — Arm Trajectory Recording and Replay Demo
+# hex_ros_demo_arm_replay
 
 [中文](README_cn.md) | **English**
 
@@ -20,7 +20,7 @@ It provides:
 
 - key-triggered and continuous real-arm recording modes;
 - Archer Y6 and Firefly Y6 real-arm replay;
-- MuJoCo simulation replay;
+- MuJoCo simulation replay (simulation currently supports Archer only);
 - first-waypoint alignment, keyboard start, and return-home exit.
 
 This package supports **ROS 2 Humble** and is compatible with **ROS 1 Noetic**.
@@ -48,7 +48,7 @@ This package supports **ROS 2 Humble** and is compatible with **ROS 1 Noetic**.
 
 ```shell
 ros2 launch hex_ros_demo_arm_replay real_replay.launch.py \
-    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly robot_grip_type:=empty enable_keyboard:=true
+    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly_y6_h2_40 robot_grip_type:=empty enable_keyboard:=true
 ```
 
 **Complete simulation launch:**
@@ -65,7 +65,7 @@ ros2 launch hex_ros_demo_arm_replay sim_replay.launch.py viewer:=true rviz:=true
 
 ```shell
 roslaunch hex_ros_demo_arm_replay real_replay.launch \
-    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly robot_grip_type:=empty enable_keyboard:=true
+    robot_host:=192.168.1.100 robot_port:=8439 robot_type:=firefly_y6_h2_40 robot_grip_type:=empty enable_keyboard:=true
 ```
 
 **Complete simulation launch:**
@@ -79,10 +79,10 @@ roslaunch hex_ros_demo_arm_replay sim_replay.launch viewer:=true rviz:=true
 | Argument | Description |
 |----------|-------------|
 | `robot_host` / `robot_port` | Controller IP address and port |
-| `robot_type` | `archer` or `firefly` |
+| `robot_type` | `archer_y6`, `firefly_y6`, or `firefly_y6_h2_40`; also selects the URDF package used as the dynamics model |
 | `robot_grip_type` | `gp100`, `gp80`, `gr100`, or `empty` |
 | `enable_keyboard` | Start the keyboard node; used by `real_replay` only |
-| `viewer` / `rviz` | Start the MuJoCo viewer / RViz |
+| `viewer` / `rviz` | Start the MuJoCo viewer / RViz; `rviz` is also available in `real_replay` |
 
 #### Keyboard Controls
 
@@ -118,10 +118,10 @@ mkdir -p <your_ws>/trajectories
 | `--mode` | `record` | `record` (keyboard-triggered recording) or `stream` (continuous streaming) |
 | `--ctrl-rate` | 1000 | Recorder main-loop rate [Hz] |
 | `--samp-rate` | 100 | Sampling rate [Hz] |
-| `--robot-type` | `archer_y6` | Robot model: `archer_y6`, `firefly_y6`, or `firefly_y6_H2_40` |
+| `--robot-type` | `archer_y6` | Robot model: `archer_y6`, `firefly_y6`, or `firefly_y6_h2_40` |
 | `--grip-type` | `empty` | Gripper model: `empty`, `gp80`, `gr100`, or `gp100` |
 
-> Note: launch files use `robot_type:=archer` / `firefly`, while the recorder uses `--robot-type archer_y6` / `firefly_y6`; these values are intentionally different.
+
 
 Complete Archer example:
 
@@ -151,10 +151,9 @@ Recording mode details:
 ### 1. Install Python Dependencies
 
 ```shell
-pip3 install \
-    'hex-util-msg>=0.1.0' \
-    'hex-util-runtime>=0.1.0' \
-    'hex-driver-robot>=0.1.0'
+pip3 install 'hex-util-msg>=0.1.0a4'
+pip3 install 'hex-util-runtime>=0.0.1a15'
+pip3 install 'hex-driver-robot>=0.1.1a4'
 ```
 
 ### 2. Create and Enter the Workspace
@@ -172,6 +171,7 @@ git clone https://github.com/hexfellow/hex_ros_demo_arm_replay.git
 git clone https://github.com/hexfellow/hex_ros_robot_arm.git
 git clone https://github.com/hexfellow/hex_ros_sim_archer_y6.git
 git clone https://github.com/hexfellow/hex_ros_urdf_archer_y6.git
+git clone https://github.com/hexfellow/hex_ros_urdf_firefly_y6_h2_40.git
 git clone https://github.com/hexfellow/hex_ros_teleop_keyboard.git
 ```
 

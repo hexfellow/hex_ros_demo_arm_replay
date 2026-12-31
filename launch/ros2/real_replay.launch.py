@@ -25,7 +25,7 @@ def generate_launch_description():
     # args
     robot_host_arg = DeclareLaunchArgument(
         name='robot_host',
-        default_value='172.18.20.80',
+        default_value='192.168.1.100',
         description='Robot controller IP address')
     robot_port_arg = DeclareLaunchArgument(
         name='robot_port',
@@ -36,11 +36,20 @@ def generate_launch_description():
         default_value='empty',
         choices=['gp100', 'gp80', 'gr100', 'empty'],
         description='Grip type: gp100/gp80/gr100 (1-DoF) or empty (0-DoF)')
+    model_urdf_arg = DeclareLaunchArgument(
+        name='model_urdf',
+        default_value='',
+        description='Dynamics URDF path; empty selects hex_ros_urdf_<robot_type>')
     robot_type_arg = DeclareLaunchArgument(
         name='robot_type',
-        default_value='firefly',
-        choices=['archer', 'firefly'],
+        default_value='firefly_y6_h2_40',
+        choices=['archer_y6', 'firefly_y6', 'firefly_y6_h2_40'],
         description='Robot arm type: archer or firefly')
+    rviz_arg = DeclareLaunchArgument(
+        name='rviz',
+        default_value='false',
+        choices=['true', 'false'],
+        description='Flag to turn on rviz')
     enable_keyboard_arg = DeclareLaunchArgument(
         name='enable_keyboard',
         default_value='true',
@@ -68,6 +77,7 @@ def generate_launch_description():
             'robot_port': LaunchConfiguration('robot_port'),
             'robot_grip_type': LaunchConfiguration('robot_grip_type'),
             'test': 'false',
+            'rviz': LaunchConfiguration('rviz'),
         }.items(),
     )
 
@@ -78,6 +88,8 @@ def generate_launch_description():
             PathJoinSubstitution([traj_pkg_path, "arm_replay.launch.py"])),
         launch_arguments={
             'use_sim_time': 'false',
+            'robot_type': LaunchConfiguration('robot_type'),
+            'model_urdf': LaunchConfiguration('model_urdf'),
         }.items(),
     )
 
@@ -86,7 +98,9 @@ def generate_launch_description():
         robot_port_arg,
         robot_grip_type_arg,
         robot_type_arg,
+        model_urdf_arg,
         enable_keyboard_arg,
+        rviz_arg,
         keyboard_launch,
         arm_launch,
         traj_launch,
